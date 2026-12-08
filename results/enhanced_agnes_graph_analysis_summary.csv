@@ -1,0 +1,7 @@
+metric,value
+stability_stable_pct,100.0
+stability_oscillatory_pct,0.0
+stability_mixed_pct,0.0
+stability_unstable_pct,0.0
+clusters_agnes_count,4.0
+clusters_graph_count,4.0

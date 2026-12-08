@@ -1,0 +1,43 @@
+{
+  "representation": {
+    "pipeline": "clean -> StandardScaler -> PCA(var=0.95)",
+    "n_samples": 360,
+    "n_input_features": 36,
+    "n_components": 2,
+    "explained_variance": 0.9760677115922949
+  },
+  "agnes": {
+    "linkage": "ward",
+    "metric": "euclidean"
+  },
+  "graph": {
+    "affinity": "symmetrised (union) kNN graph with Gaussian weights (floored at 1e-10)",
+    "n_neighbors": 15,
+    "n_neighbors_rule": "smallest n in {15,20,...} giving a connected graph",
+    "sigma_rule": "sigma = sigma_scale * median(kNN edge distance)",
+    "sigma_scale": 1.0,
+    "sigma": 0.30296768021000503,
+    "graph_density": 0.049226245744351596,
+    "laplacian": "symmetric normalised, L = I - D^-1/2 W D^-1/2",
+    "n_eigenvectors_retained": 4,
+    "embedding": "k smallest eigenvectors, rows L2-normalised (Ng-Jordan-Weiss)",
+    "label_assignment": "k-means on the row-normalised embedding",
+    "kmeans_init": "k-means++",
+    "kmeans_n_init": 20,
+    "random_state": 42,
+    "connected_components": 1,
+    "laplacian_eigenvalues": [
+      -2.001809904905033e-16,
+      0.006612041714184202,
+      0.022404893846188788,
+      0.038392170819165836,
+      0.051716509592885575,
+      0.0537211038583485
+    ],
+    "eigengap_k_to_k+1": 0.013324338773719739
+  },
+  "k": 4,
+  "k_selection": "subsample-stability (ARI), averaged over methods",
+  "seed": 42,
+  "metrics_computed_on": "shared representation Z (Euclidean)"
+}

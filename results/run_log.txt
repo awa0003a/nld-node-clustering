@@ -1,0 +1,582 @@
+Starting Enhanced Dynamical System Analysis with AGNES & GRAPH Methods
+============================================================
+ENHANCED DYNAMICAL SYSTEM ANALYSIS (REVISED)
+AGNES & GRAPH CLUSTERING METHODS
+Output directory: 360_output
+============================================================
+
+1. Initializing coupled dynamical system...
+Model (unified notation):
+  dm_i/dt = -n_i - p_i + C_i[m; alpha, Kzz]
+  dn_i/dt =  m_i + d_i n_i + C_i[n; beta, Kyy]
+  dp_i/dt =  e_i - f_i p_i + m_i p_i + C_i[p; gamma, Kzz]
+  C_i[x;r,K] = (sum_j K_ij)(r - x_i)   [own value x_i is used; nodes are NOT mutually coupled;
+                alpha, beta, gamma are OFFSETS of the relaxation term, not coupling strengths]
+  K scale factor (kscale) = 1.0
+  N=360, alpha=1.5, beta=2.0, gamma=1.5, seed=42
+
+2. Running system simulation...
+Starting system simulation...
+Simulation completed: 1251 time points, 360 nodes
+Parameters used: alpha=1.5, beta=2.0, gamma=1.5
+
+3. Extracting statistical features...
+Extracting statistical features from trajectories...
+Cleaning feature matrix...
+  Feature matrix cleaning completed successfully
+Feature extraction completed: 360 nodes, 36 features
+Feature matrix statistics:
+  Min value: -1.516297
+  Max value: 1.876509
+  Mean value: 0.039321
+  NaN count: 0
+  Infinite count: 0
+
+4. Training Self-Organizing Map...
+Training SOM with 15x15 grid...
+  Normalized features shape: (360, 36)
+  Normalized features range: [-2.7076, 2.5961]
+  Finite values: 12960 / 12960
+  Starting SOM training for 20000 iterations...
+SOM training completed successfully:
+  Quantization Error: 0.0901
+  Topographic Error: 0.4639
+
+5. AGNES & GRAPH clustering (matched protocol, k by stability)...
+Performing clustering analysis with AGNES and GRAPH methods...
+  Shared representation Z: (360, 2) (PCA explained variance 0.9761)
+  k selected by subsample stability: k* = 4 (mean ARI = 0.770; grid 4..24)
+  Applying AGNES clustering (k=4)...
+    Silhouette: 0.392 | CH: 435.5 | DB: 0.796 | NCut/k: 0.059 | clusters: 4
+  Applying GRAPH clustering (k=4)...
+    Silhouette: 0.422 | CH: 497.8 | DB: 0.801 | NCut/k: 0.058 | clusters: 4
+
+  MATCHED-PROTOCOL CHECK (AGNES vs GRAPH)
+    same features/Z : (360, 2) | same k: 4 | same seed: 42 | AGNES linkage: ward
+    GRAPH: kNN=15, sigma=0.303 (scale 1.0), eigvecs=4, k-means++ n_init=20, components=1, eigengap=0.0133
+    NOTE: selected k is the LOWER grid bound (stability tends to favour small k); report the k-sensitivity table alongside.
+
+Method Agreement (AGNES vs GRAPH): ARI=0.759, NMI=0.759
+  Running k / graph-parameter sensitivity analysis...
+
+Clustering summary (same Z, same k):
+method  k  silhouette      CH    DB
+ AGNES  4       0.392 435.495 0.796
+ GRAPH  4       0.422 497.814 0.801
+
+k-sensitivity (GRAPH default vs AGNES):
+method  k  silhouette  calinski_harabasz  davies_bouldin  ari_vs_agnes
+ agnes  3       0.412            499.584           0.832         1.000
+ graph  3       0.427            535.652           0.820         0.832
+ agnes  4       0.392            435.495           0.796         1.000
+ graph  4       0.422            497.814           0.801         0.759
+ agnes  5       0.372            428.841           0.838         1.000
+ graph  5       0.409            476.008           0.903         0.727
+ agnes  6       0.360            426.840           0.882         1.000
+ graph  6       0.374            478.178           0.834         0.549
+ agnes  7       0.346            444.987           0.896         1.000
+ graph  7       0.389            509.507           0.775         0.628
+ agnes  8       0.356            449.097           0.863         1.000
+ graph  8       0.369            489.517           0.820         0.659
+ agnes  9       0.341            441.632           0.894         1.000
+ graph  9       0.346            458.750           0.841         0.580
+ agnes 10       0.327            430.782           0.913         1.000
+ graph 10       0.332            448.950           0.895         0.580
+ agnes 11       0.310            421.702           0.884         1.000
+ graph 11       0.342            442.241           0.898         0.664
+ agnes 12       0.319            416.947           0.900         1.000
+ graph 12       0.343            448.408           0.898         0.693
+ agnes 13       0.323            415.499           0.894         1.000
+ graph 13       0.321            406.883           0.887         0.644
+ agnes 14       0.319            414.113           0.934         1.000
+ graph 14       0.348            446.160           0.884         0.696
+ agnes 15       0.323            415.602           0.891         1.000
+ graph 15       0.358            460.709           0.823         0.650
+ agnes 16       0.311            414.656           0.904         1.000
+ graph 16       0.360            468.366           0.789         0.678
+ agnes 17       0.321            417.217           0.866         1.000
+ graph 17       0.366            467.041           0.804         0.687
+ agnes 18       0.319            419.905           0.887         1.000
+ graph 18       0.359            461.181           0.813         0.621
+ agnes 19       0.325            421.312           0.837         1.000
+ graph 19       0.336            290.317           1.145         0.643
+ agnes 20       0.326            423.989           0.822         1.000
+ graph 20       0.345            391.406           1.113         0.667
+ agnes 21       0.319            424.992           0.836         1.000
+ graph 21       0.358            459.415           0.784         0.665
+ agnes 22       0.328            428.358           0.814         1.000
+ graph 22       0.362            467.451           0.768         0.665
+ agnes 23       0.326            433.009           0.799         1.000
+ graph 23       0.363            479.134           0.769         0.617
+ agnes 24       0.332            435.461           0.791         1.000
+ graph 24       0.337            359.317           0.949         0.584
+
+6. Dynamical validation of clusters (independent indicators)...
+  Validation window: samples 651-951 (disjoint from feature window); oscillatory nodes: 0/360
+
+Between-cluster differences (Kruskal-Wallis):
+method        indicator   n       H     p  epsilon2  p_holm
+ agnes    dominant_freq   0     NaN   NaN       NaN     NaN
+ agnes spectral_entropy   0     NaN   NaN       NaN     NaN
+ agnes    amplitude_ptp 360 262.528 0.000     0.731   0.000
+ agnes    settling_time 360 132.665 0.000     0.370   0.000
+ agnes    plv_meanfield   0     NaN   NaN       NaN     NaN
+ graph    dominant_freq   0     NaN   NaN       NaN     NaN
+ graph spectral_entropy   0     NaN   NaN       NaN     NaN
+ graph    amplitude_ptp 360 265.651 0.000     0.740   0.000
+ graph    settling_time 360 145.355 0.000     0.405   0.000
+ graph    plv_meanfield   0     NaN   NaN       NaN     NaN
+
+7. Systematic stability analysis...
+Performing stability analysis (single regime definition)...
+Testing 160 parameter combinations x 3 realisations = 480 runs (n_nodes=120)
+  Progress: 20/160 cells
+  Progress: 40/160 cells
+  Progress: 60/160 cells
+  Progress: 80/160 cells
+  Progress: 100/160 cells
+  Progress: 120/160 cells
+  Progress: 140/160 cells
+  Progress: 160/160 cells
+Stability Analysis Results (share of all runs):
+  Stable      : 100.0%
+  Oscillatory : 0.0%
+  Mixed       : 0.0%
+  Unstable    : 0.0%
+
+Regime shares by alpha:
+ value  n_runs  share_stable  share_oscillatory  share_mixed  share_unstable  osc_ci_low  osc_ci_high
+ 1.000      48         1.000              0.000        0.000           0.000       0.000        0.074
+ 2.000      48         1.000              0.000        0.000           0.000       0.000        0.074
+ 3.000      48         1.000              0.000        0.000           0.000       0.000        0.074
+ 4.000      48         1.000              0.000        0.000           0.000       0.000        0.074
+ 5.000      48         1.000              0.000        0.000           0.000       0.000        0.074
+ 6.000      48         1.000              0.000        0.000           0.000       0.000        0.074
+ 7.000      48         1.000              0.000        0.000           0.000       0.000        0.074
+ 8.000      48         1.000              0.000        0.000           0.000       0.000        0.074
+ 9.000      48         1.000              0.000        0.000           0.000       0.000        0.074
+10.000      48         1.000              0.000        0.000           0.000       0.000        0.074
+
+Robustness to amplitude tolerance:
+ osc_amp_tol  share_stable  share_oscillatory  share_mixed  share_unstable
+       0.001         1.000              0.000        0.000           0.000
+       0.010         1.000              0.000        0.000           0.000
+       0.100         1.000              0.000        0.000           0.000
+
+7b. Extended analyses (state space, null models, benchmarks, coupling, size, attractors)...
+
+============================================================
+EXTENDED ANALYSES
+============================================================
+Objective of the clustering: to group the N nodes by the long-time (late-window) statistics of their (m,n,p) trajectories - in this model these are the stable equilibrium (m*,n*,p*) of each node, and the relaxation toward it - and to ask whether the groups are real (null models, benchmarks, stability) and dynamically meaningful (equilibria, eigenvalues, relaxation times). Internal scores (silhouette, CH, DB, NCut) describe cluster geometry only; they do not select k (k is selected by resampling stability).
+
+--- R-step 1/19: feature_definitions ---
+  feature definition table: 36 features (3 variables x 12 statistics) -> feature_definitions.csv
+  (0s)
+
+--- R-step 2/19: fixed_points ---
+  State-space analysis (exact equilibria + linear stability, per node):
+    equilibria per node: {2: 360} | nodes with exactly one stable equilibrium: 360/360
+    stable equilibria that are foci (damped oscillation): 100.0% | relaxation time tau = -1/max Re(lambda): 0.56 .. 1.46 (median 0.81); worst Re(lambda) = -0.684
+    |simulated end state - exact stable equilibrium|: median 8.9e-14, max 8.0e-08  (=> late-window features are fixed-point values, not integration noise)
+  (0s)
+
+--- R-step 3/19: offsets_vs_coupling ---
+  alpha/beta/gamma act as offsets; K_scale sets the relaxation rate (mean values over nodes):
+ varied  value  mean_m_star  mean_n_star  mean_p_star  mean_tau  sd_m_star  n_nodes_stable
+  alpha   1.00       -0.946        1.028        0.845     0.864      0.269             360
+  alpha   2.00       -0.534        1.453        0.986     0.831      0.311             360
+  alpha   4.00        0.216        2.231        1.422     0.887      0.410             360
+  alpha   6.00        0.805        2.854        2.190     1.041      0.462             360
+  alpha   8.00        1.199        3.282        3.365     1.202      0.453             360
+  alpha  10.00        1.438        3.549        4.862     1.339      0.421             360
+   beta   0.50       -0.112        0.384        1.173     0.824      0.172             360
+   beta   1.00       -0.314        0.677        1.072     0.819      0.205             360
+   beta   1.50       -0.523        0.963        0.986     0.827      0.244             360
+   beta   2.00       -0.738        1.243        0.911     0.844      0.288             360
+  gamma   0.50       -0.579        1.407        0.580     0.906      0.307             360
+  gamma   1.00       -0.661        1.323        0.750     0.873      0.297             360
+  gamma   1.50       -0.738        1.243        0.911     0.844      0.288             360
+  gamma   2.00       -0.811        1.166        1.063     0.819      0.280             360
+K_scale   0.25       -0.563       -0.247        0.759     2.347      0.141             360
+K_scale   0.50       -0.807        0.375        0.759     1.516      0.201             360
+K_scale   1.00       -0.738        1.243        0.911     0.844      0.288             360
+K_scale   2.00       -0.179        1.907        1.242     0.472      0.340             360
+K_scale   4.00        0.500        2.134        1.537     0.281      0.275             360
+  (0s)
+
+--- R-step 4/19: k_grid_check ---
+  Stability by k on the extended grid 2..24 (the main analysis uses 4..24): best k = 3; top-5 (k: mean ARI) = 3: 0.797, 2: 0.771, 4: 0.770, 7: 0.747, 22: 0.694
+    -> the lower edge of the main grid (k=4) is binding: the extended grid prefers k=3; report k as the 'smallest stable partition', not as a natural cluster number
+  (134s)
+
+--- R-step 5/19: cluster_interpretation ---
+  Dynamical interpretation of the clusters (per-cluster means of node-level dynamical quantities):
+   AGNES  (re-clustering the exact equilibria (m*,n*,p*) alone reproduces this partition: ARI = 0.727)
+ cluster  size  m_star_mean  n_star_mean  p_star_mean  tau_relax_mean  lead_im_mean  frac_focus
+       0   152       -0.714        1.223        0.918           0.842         1.131         1.0
+       1    56       -1.222        1.023        0.669           0.970         1.066         1.0
+       2   111       -0.456        1.562        1.077           0.659         1.147         1.0
+       3    41       -0.925        0.751        0.762           1.183         1.101         1.0
+   GRAPH  (re-clustering the exact equilibria (m*,n*,p*) alone reproduces this partition: ARI = 0.795)
+ cluster  size  m_star_mean  n_star_mean  p_star_mean  tau_relax_mean  lead_im_mean  frac_focus
+       0    58       -1.215        1.034        0.671           0.965         1.066         1.0
+       1   115       -0.441        1.529        1.086           0.663         1.148         1.0
+       2   136       -0.728        1.266        0.912           0.831         1.131         1.0
+       3    51       -0.890        0.772        0.785           1.152         1.106         1.0
+   between-cluster eta^2 (share of variance explained by the partition; generating parameters included):
+method         agnes  graph
+quantity                   
+K_yy_rowsum    0.206  0.235
+K_zz_rowsum    0.882  0.899
+d              0.013  0.019
+damping_ratio  0.762  0.777
+e              0.008  0.005
+f              0.007  0.016
+lead_im        0.185  0.191
+m_star         0.787  0.825
+n_star         0.751  0.732
+p_star         0.766  0.810
+tau_relax      0.738  0.746
+  (0s)
+
+--- R-step 6/19: feature_importance ---
+  Feature importance (between-cluster eta^2 of the standardised features; top 6):
+feature  eta2_agnes  eta2_graph  spearman_with_m*  spearman_with_n*  spearman_with_p*  spearman_with_tau
+ m_mean       0.787       0.825             1.000             0.638             0.930             -0.723
+ p_mean       0.766       0.810             0.930             0.686             1.000             -0.789
+ n_mean       0.751       0.732             0.638             1.000             0.686             -0.896
+  m_std       0.000       0.000               NaN               NaN               NaN                NaN
+ m_skew       0.000       0.000               NaN               NaN               NaN                NaN
+  m_var       0.000       0.000               NaN               NaN               NaN                NaN
+    3 of 36 features have eta^2 > 0.05; the informative ones are the node means m_mean, n_mean, p_mean, i.e. the equilibrium coordinates; all other statistics are zero for fixed-point nodes.
+  saved 360_output/fig_feature_importance.png
+  (0s)
+
+--- R-step 7/19: method_complementarity ---
+  AGNES vs GRAPH:  ARI=0.759  NMI=0.759  VI=0.618  matched agreement=0.914
+    31 nodes are assigned differently; their mean AGNES silhouette is -0.126 vs 0.441 for the others (disagreement concentrates at cluster boundaries)
+    contingency table (rows AGNES, columns GRAPH):
+GRAPH   0    1    2   3
+AGNES                  
+0       3   11  129   9
+1      55    0    0   1
+2       0  104    7   0
+3       0    0    0  41
+    dynamical content of each partition (between-cluster eta^2 of node-level dynamical quantities):
+    indicator  eta2_agnes  eta2_graph
+       m_star       0.787       0.825
+       n_star       0.751       0.732
+       p_star       0.766       0.810
+    tau_relax       0.738       0.746
+      lead_im       0.185       0.191
+damping_ratio       0.762       0.777
+ basin_margin       0.347       0.367
+            d       0.013       0.019
+            e       0.008       0.005
+            f       0.007       0.016
+  K_zz_rowsum       0.882       0.899
+  K_yy_rowsum       0.206       0.235
+  (0s)
+
+--- R-step 8/19: null_models ---
+  Null-model comparison (k=4; 200 Gaussian and 100 permutation surrogates):
+                   null_model method  observed  null_mean  null_95th_pct_best_side  z_score  p_empirical
+Gaussian (same mean/cov as Z)  agnes     0.392      0.312                    0.345    3.346        0.005
+Gaussian (same mean/cov as Z)  graph     0.422      0.314                    0.362    3.058        0.005
+          feature permutation  agnes     0.392      0.215                    0.238   11.433        0.010
+          feature permutation  graph     0.422      0.256                    0.270   16.041        0.010
+  saved 360_output/fig_null_model.png
+  (46s)
+
+--- R-step 9/19: graph_bandwidth ---
+  GRAPH affinity sensitivity (k=4); AGNES silhouette for reference = 0.392
+affinity  n_neighbors  sigma_scale  silhouette  largest_cluster_frac  smallest_cluster  ARI_vs_AGNES
+     kNN         15.0         0.10       0.353                 0.364                47         0.487
+     kNN         15.0         0.25       0.355                 0.314                45         0.619
+     kNN         15.0         0.50       0.347                 0.306                46         0.623
+     kNN         15.0         1.00       0.422                 0.378                51         0.759
+     kNN         15.0         2.00       0.373                 0.325                57         0.544
+     kNN         30.0         0.10       0.384                 0.622                 2         0.381
+     kNN         30.0         0.25       0.375                 0.308                53         0.604
+     kNN         30.0         0.50       0.421                 0.381                50         0.779
+     kNN         30.0         1.00       0.421                 0.375                51         0.752
+     kNN         30.0         2.00       0.390                 0.317                58         0.612
+     kNN         60.0         0.10       0.300                 0.636                 3         0.400
+     kNN         60.0         0.25       0.348                 0.308                46         0.616
+     kNN         60.0         0.50       0.422                 0.381                49         0.794
+     kNN         60.0         1.00       0.418                 0.372                52         0.749
+     kNN         60.0         2.00       0.387                 0.267                81         0.504
+full RBF          NaN         0.10       0.349                 0.314                46         0.616
+full RBF          NaN         0.25       0.423                 0.372                50         0.772
+full RBF          NaN         0.50       0.424                 0.367                51         0.744
+full RBF          NaN         1.00       0.369                 0.297                62         0.504
+full RBF          NaN         2.00       0.357                 0.306                62         0.507
+  saved 360_output/fig_graph_bandwidth.png
+  (3s)
+
+--- R-step 10/19: baseline_methods ---
+  Reference clustering methods on the same Z (k=4):
+                           method  n_clusters  n_noise_points  silhouette  ARI_vs_AGNES  ARI_vs_GRAPH
+                     AGNES (Ward)           4               0       0.392         1.000         0.759
+          GRAPH (Ng-Jordan-Weiss)           4               0       0.422         0.759         1.000
+              k-means (k-means++)           4               0       0.427         0.737         0.886
+           Gaussian mixture (k=4)           4               0       0.374         0.542         0.553
+  Gaussian mixture (k by BIC = 3)           3               0       0.418         0.797         0.746
+DBSCAN (eps=0.390, min_samples=5)           1               8         NaN        -0.010         0.001
+  HDBSCAN (min_cluster_size=N/40)           3             149       0.418         0.199         0.211
+  (1s)
+
+--- R-step 11/19: raw_variances ---
+  Late-window amplitude: median peak-to-peak = 1.20e-10, max = 4.85e-06 (nodes above the 0.01 tolerance: 0/360)
+  22/36 features have raw variance < 1e-12 across nodes (they carry only numerical residuals unless set to 0 by the fixed-point rule); raw variances saved to raw_feature_variances.csv
+  (0s)
+
+--- R-step 12/19: solver_tolerance ---
+  Solver-tolerance sensitivity (k=4 fixed; ARI of clusters vs the default rtol=1e-8/atol=1e-10 run):
+                      features  rtol  atol  Z_dim  silhouette_agnes  silhouette_graph  ARI_vs_default_agnes  ARI_vs_default_graph
+fixed-point rule ON (tol=1e-2) 1e-06 1e-08      2             0.392             0.422                 1.000                 1.000
+fixed-point rule ON (tol=1e-2) 1e-08 1e-10      2             0.392             0.422                 1.000                 1.000
+fixed-point rule ON (tol=1e-2) 1e-10 1e-12      2             0.392             0.422                 1.000                 1.000
+          fixed-point rule OFF 1e-06 1e-08      7             0.378             0.262                 0.893                 0.398
+          fixed-point rule OFF 1e-08 1e-10      7             0.383             0.166                 1.000                 1.000
+          fixed-point rule OFF 1e-10 1e-12      7             0.383             0.169                 1.000                 0.947
+  (2s)
+
+--- R-step 13/19: transient_windows ---
+  Clustering on windows with transient dynamics (k=4 for the ARI comparison):
+                                       window  median_ptp_amplitude  frac_nodes_dynamic(>0.01)  Z_dim  k_star_by_stability  silhouette_agnes  silhouette_graph  ARI_agnes_vs_graph  ARI_vs_main_agnes  ARI_vs_main_graph
+                        transient t in [0, 5]                 1.535                        1.0      7                   12             0.151             0.205               0.512              0.232              0.226
+                        transient t in [2, 7]                 0.149                        1.0      7                    3             0.287             0.157               0.043              0.253              0.001
+late window (main analysis, last 300 samples)                 0.000                        0.0      2                    3             0.392             0.422               0.759              1.000              1.000
+  (66s)
+
+--- R-step 14/19: figures: cluster space / dynamics / trajectories / SOM ---
+  saved 360_output/fig_cluster_space.png
+  saved 360_output/fig_cluster_dynamics.png
+  saved 360_output/fig_trajectories_mnp.png
+  saved 360_output/fig_som_dynamics.png
+    Spearman correlation between SOM-grid distance and equilibrium distance of node pairs: 0.573
+  (4s)
+
+--- R-step 15/19: attractor_search ---
+  Attractor search (60 nodes x 30 random initial conditions in [-3.0,3.0]^3, T=120, 8s):
+    exact analysis: number of stable equilibria per sampled node = [1] (each node also has one saddle, which bounds the basin); fraction of initial conditions that blow up (start beyond the saddle's basin boundary): 0.7%
+    features = late-window mean of (m,n,p)               : attractors found per node -> {1: 60}
+    features = mean, std, range of (m,n,p)             : attractors found per node -> {1: 60}
+    features = standardised means (z-score over ICs)  : attractors found per node -> {3: 2, 4: 3, 5: 7, 6: 13, 7: 6, 8: 7, 9: 4, 10: 3, 11: 1, 12: 3, 13: 3, 14: 2, 15: 3, 16: 1, 18: 1, 20: 1}
+    max distance of a converged end state from the exact equilibrium: 2.17e-12  (largest tau among sampled nodes = 1.3; T/tau >= 91.7)
+  (8s)
+
+--- R-step 16/19: known_structure_benchmarks ---
+  Benchmarks with KNOWN group structure (3 planted groups; mean over seeds; 27s):
+    (noise = sd of the within-group e, f and ring weights, 0.25 x noise for d. The main model has sd 0.1 in d, e, f and sd 0.29 in the ring weights (uniform 0.5-1.5), so its weight heterogeneity lies between noise 0.2 and 0.4)
+                     benchmark  noise  k_star_by_stability  ARI_truth_agnes_kG  ARI_truth_graph_kG  ARI_truth_kmeans_kG  silhouette_agnes_kG  silhouette_graph_kG
+Stuart-Landau frequency groups    NaN                  4.5               0.827               1.000                0.803                0.366                0.369
+            planted ODE groups   0.02                  3.0               1.000               1.000                1.000                0.922                0.922
+            planted ODE groups   0.10                  2.5               0.987               0.987                0.909                0.570                0.570
+            planted ODE groups   0.20                  3.5               0.439               0.440                0.403                0.390                0.385
+            planted ODE groups   0.40                  5.0               0.160               0.115                0.163                0.554                0.389
+  saved 360_output/fig_known_structure.png
+  (27s)
+
+--- R-step 17/19: coupling_scan ---
+  Coupling-strength scan (120 nodes, 2 seeds, 2s): oscillatory fraction at T=25 vs T=250
+ K_scale  kappa  f_osc_T25  f_osc_T250  max_re_lambda  tau_max  frac_complex_modes  all_linearly_stable  n_runs  tau_max_over_T25
+    0.02    0.0      0.629         0.0         -0.127    7.899               0.667                 True       2             0.316
+    0.05    0.0      0.304         0.0         -0.141    7.116               0.667                 True       2             0.285
+    0.05    2.0      0.171         0.0         -0.219    4.570               0.667                 True       2             0.183
+    0.10    0.0      0.075         0.0         -0.166    6.031               0.667                 True       2             0.241
+    0.25    0.0      0.000         0.0         -0.261    3.837               0.667                 True       2             0.153
+    0.50    0.0      0.000         0.0         -0.423    2.364               0.667                 True       2             0.095
+    1.00    0.0      0.000         0.0         -0.731    1.368               0.667                 True       2             0.055
+    1.00    0.5      0.000         0.0         -0.880    1.136               0.969                 True       2             0.045
+    1.00    2.0      0.000         0.0         -0.934    1.070               0.992                 True       2             0.043
+    1.00    8.0      0.000         0.0         -0.996    1.004               0.994                 True       2             0.040
+    2.00    0.0      0.000         0.0         -1.328    0.753               0.667                 True       2             0.030
+    4.00    0.0      0.000         0.0         -2.297    0.435               0.667                 True       2             0.017
+  saved 360_output/fig_coupling_scan.png
+  (2s)
+
+--- R-step 18/19: size_sensitivity ---
+  Size sensitivity (alpha,beta,gamma fixed as in the main run; 3 seeds per N; 78s):
+  N  k_star_mean  k_star_min  k_star_max  sil_agnes  sil_agnes_sd  sil_graph  sil_graph_sd  ARI_methods  n_runs
+ 60        3.667           3           5      0.389         0.022      0.378         0.033        0.823       3
+120        7.000           3          10      0.389         0.018      0.414         0.023        0.743       3
+240        4.000           3           6      0.379         0.034      0.402         0.021        0.607       3
+360        6.000           3          10      0.357         0.013      0.387         0.028        0.597       3
+480        4.333           3           7      0.383         0.042      0.400         0.024        0.772       3
+720        3.000           3           3      0.384         0.016      0.404         0.008        0.525       3
+  saved 360_output/fig_size_sensitivity.png
+  (78s)
+
+--- R-step 19/19: parameter_scan ---
+  Denser parameter scan: 7 values per parameter x 3 seeds, N=180, one parameter varied at a time (187s). Trend tests (Spearman, exact/permutation p):
+param             metric  spearman_rho  p_asymptotic  p_permutation  kruskal_p_any_difference  n_runs
+alpha   silhouette_agnes        0.0472        0.8391         0.8418                    0.1530      21
+alpha   silhouette_graph       -0.1848        0.4226         0.4180                    0.2281      21
+alpha frac_dynamic_nodes           NaN           NaN            NaN                       NaN      21
+alpha         median_tau        0.9162        0.0000         0.0000                    0.0037      21
+ beta   silhouette_agnes       -0.4482        0.0416         0.0415                    0.3409      21
+ beta   silhouette_graph       -0.5112        0.0179         0.0199                    0.3685      21
+ beta frac_dynamic_nodes           NaN           NaN            NaN                       NaN      21
+ beta         median_tau        0.3028        0.1822         0.1872                    0.6673      21
+gamma   silhouette_agnes        0.4797        0.0278         0.0308                    0.0803      21
+gamma   silhouette_graph        0.5269        0.0141         0.0161                    0.0664      21
+gamma frac_dynamic_nodes           NaN           NaN            NaN                       NaN      21
+gamma         median_tau       -0.8847        0.0000         0.0000                    0.0155      21
+    (NaN = the quantity is constant in all runs, e.g. no node oscillates at any scanned value; p-values are uncorrected for the 12 tests shown)
+  saved 360_output/fig_parameter_scan.png
+  (188s)
+  revision report written to 360_output/revision_report.md
+
+Extended analyses finished: 19 ok, 0 failed
+
+8. Generating visualizations...
+Generating comprehensive visualization suite...
+  saved 360_output/agnes_graph_comprehensive_analysis.png
+  saved 360_output/revision_diagnostics.png
+
+9. Creating interactive Trelliscope plots...
+Trelliscope plots generated and saved as 'trelliscope_plots.html'. Open in a web browser.
+
+10. Saving analysis results...
+Saving analysis results with prefix: 360_output/enhanced_agnes_graph_analysis
+Protocol saved to 360_output/enhanced_agnes_graph_analysis_protocol.json
+Results saved to 360_output/enhanced_agnes_graph_analysis_results.pkl
+Summary saved to 360_output/enhanced_agnes_graph_analysis_summary.csv
+  tables exported to 360_output
+
+============================================================
+ANALYSIS COMPLETED - FINAL SUMMARY
+============================================================
+  N=360, alpha=1.50, beta=2.00, gamma=1.50, features=36, fixed-point feature tol=0.01
+  k = 4 (subsample-stability (ARI), averaged over methods; grid 4..24)
+  Highest silhouette (reported only): GRAPH = 0.4219
+  AGNES-GRAPH agreement: ARI=0.759
+  SOM: QE=0.0901, TE=0.4639
+  NOTE: the implemented coupling operator has no node-to-node interaction (nodes are independent); synchronisation results are not evidence of network coupling.
+  NOTE: all nodes settle to fixed points; frequency/phase indicators are undefined. Clusters group fixed-point values; amplitude/settling-time (computed on a disjoint window from the raw trajectories) are the only valid independent indicators.
+
+Main analysis completed successfully.
+
+============================================================
+PARAMETER SENSITIVITY ANALYSIS
+============================================================
+
+Testing Parameter Set 1: Low (alpha=2)
+Starting system simulation...
+Simulation completed: 301 time points, 180 nodes
+Parameters used: alpha=2.0, beta=1.0, gamma=1.0
+Extracting statistical features from trajectories...
+Cleaning feature matrix...
+  Feature matrix cleaning completed successfully
+Feature extraction completed: 180 nodes, 36 features
+Feature matrix statistics:
+  Min value: -3.529235
+  Max value: 13.851188
+  Mean value: 0.112017
+  NaN count: 0
+  Infinite count: 0
+Performing clustering analysis with AGNES and GRAPH methods...
+  Shared representation Z: (180, 5) (PCA explained variance 0.9705)
+  k selected by subsample stability: k* = 16 (mean ARI = 0.865; grid 4..24)
+  Applying AGNES clustering (k=16)...
+    Silhouette: 0.547 | CH: 2093.2 | DB: 0.304 | NCut/k: 0.563 | clusters: 16
+  Applying GRAPH clustering (k=16)...
+    Silhouette: 0.483 | CH: 20.0 | DB: 0.756 | NCut/k: 0.142 | clusters: 16
+
+  MATCHED-PROTOCOL CHECK (AGNES vs GRAPH)
+    same features/Z : (180, 5) | same k: 16 | same seed: 42 | AGNES linkage: ward
+    GRAPH: kNN=15, sigma=0.157 (scale 1.0), eigvecs=16, k-means++ n_init=20, components=1, eigengap=0.1244
+
+Method Agreement (AGNES vs GRAPH): ARI=0.478, NMI=0.762
+  Analysis completed
+
+Testing Parameter Set 2: Medium (alpha=5)
+Starting system simulation...
+Simulation completed: 301 time points, 180 nodes
+Parameters used: alpha=5.0, beta=1.5, gamma=1.5
+Extracting statistical features from trajectories...
+Cleaning feature matrix...
+  Feature matrix cleaning completed successfully
+Feature extraction completed: 180 nodes, 36 features
+Feature matrix statistics:
+  Min value: -4.410366
+  Max value: 24.269907
+  Mean value: 0.722636
+  NaN count: 0
+  Infinite count: 0
+Performing clustering analysis with AGNES and GRAPH methods...
+  Shared representation Z: (180, 6) (PCA explained variance 0.9539)
+  k selected by subsample stability: k* = 10 (mean ARI = 0.945; grid 4..24)
+  Applying AGNES clustering (k=10)...
+    Silhouette: 0.570 | CH: 171.7 | DB: 0.725 | NCut/k: 0.140 | clusters: 10
+  Applying GRAPH clustering (k=10)...
+    Silhouette: 0.511 | CH: 128.8 | DB: 0.721 | NCut/k: 0.038 | clusters: 10
+
+  MATCHED-PROTOCOL CHECK (AGNES vs GRAPH)
+    same features/Z : (180, 6) | same k: 10 | same seed: 43 | AGNES linkage: ward
+    GRAPH: kNN=15, sigma=1.194 (scale 1.0), eigvecs=10, k-means++ n_init=20, components=1, eigengap=0.0251
+
+Method Agreement (AGNES vs GRAPH): ARI=0.816, NMI=0.895
+  Analysis completed
+
+Testing Parameter Set 3: High (alpha=8)
+Starting system simulation...
+Simulation completed: 301 time points, 180 nodes
+Parameters used: alpha=8.0, beta=2.0, gamma=2.0
+Extracting statistical features from trajectories...
+Cleaning feature matrix...
+  Feature matrix cleaning completed successfully
+Feature extraction completed: 180 nodes, 36 features
+Feature matrix statistics:
+  Min value: -4.265521
+  Max value: 21.473954
+  Mean value: 1.043802
+  NaN count: 0
+  Infinite count: 0
+Performing clustering analysis with AGNES and GRAPH methods...
+  Shared representation Z: (180, 9) (PCA explained variance 0.9608)
+  k selected by subsample stability: k* = 4 (mean ARI = 0.761; grid 4..24)
+  Applying AGNES clustering (k=4)...
+    Silhouette: 0.292 | CH: 74.7 | DB: 1.076 | NCut/k: 0.136 | clusters: 4
+  Applying GRAPH clustering (k=4)...
+    Silhouette: 0.286 | CH: 71.2 | DB: 1.286 | NCut/k: 0.148 | clusters: 4
+
+  MATCHED-PROTOCOL CHECK (AGNES vs GRAPH)
+    same features/Z : (180, 9) | same k: 4 | same seed: 44 | AGNES linkage: ward
+    GRAPH: kNN=15, sigma=2.184 (scale 1.0), eigvecs=4, k-means++ n_init=20, components=1, eigengap=0.0463
+    NOTE: selected k is the LOWER grid bound (stability tends to favour small k); report the k-sensitivity table alongside.
+
+Method Agreement (AGNES vs GRAPH): ARI=0.506, NMI=0.607
+  Analysis completed
+  saved 360_output/parameter_sensitivity_comparison.png
+
+Parameter sensitivity summary:
+   parameter_set method  alpha  beta  gamma  n_clusters  silhouette  calinski_harabasz  davies_bouldin  min_cluster_size  graph_components
+   Low (alpha=2)  agnes  2.000 1.000  1.000          16       0.547           2093.228           0.304                 1                 1
+   Low (alpha=2)  graph  2.000 1.000  1.000          16       0.483             20.012           0.756                 3                 1
+Medium (alpha=5)  agnes  5.000 1.500  1.500          10       0.570            171.667           0.725                 1                 1
+Medium (alpha=5)  graph  5.000 1.500  1.500          10       0.511            128.769           0.721                 2                 1
+  High (alpha=8)  agnes  8.000 2.000  2.000           4       0.292             74.740           1.076                 5                 1
+  High (alpha=8)  graph  8.000 2.000  2.000           4       0.286             71.249           1.286                13                 1
+  NOTE: alpha, beta and gamma change TOGETHER here, so differences cannot be attributed to one parameter (see parameter_scan_trend_tests.csv for the one-at-a-time scan); a GRAPH CH far below AGNES CH or a very small min_cluster_size signals degenerate tiny clusters at that k.
+
+============================================================
+COMPARATIVE RELIABILITY ANALYSIS: AGNES vs GRAPH
+============================================================
+  12 independent realisations (103s). Mean / sd:
+       silhouette        n_clusters        calinski_harabasz         davies_bouldin        ari_agnes_graph       
+             mean    std       mean    std              mean     std           mean    std            mean    std
+method                                                                                                           
+agnes       0.382  0.018      9.833  6.548           375.480  66.034          0.803  0.045           0.695  0.096
+graph       0.391  0.026      9.833  6.548           389.369  85.307          0.811  0.055           0.695  0.096
+  Paired comparison GRAPH vs AGNES (Wilcoxon signed-rank, bootstrap CI of the mean difference):
+           metric  mean_diff_GRAPH_minus_AGNES  boot95_low  boot95_high  wilcoxon_p_exact  GRAPH_better_in_runs  pearson_r  pearson_p  spearman_rho  spearman_p
+       silhouette                       0.0097     -0.0008       0.0203            0.1514                     7     0.6714     0.0168        0.5874      0.0446
+calinski_harabasz                      13.8895     -4.9621      32.4865            0.1763                     9     0.9221     0.0000        0.9301      0.0000
+   davies_bouldin                       0.0085     -0.0178       0.0414            0.9097                     4     0.3747     0.2301        0.5035      0.0952
+  saved 360_output/comparative_reliability_analysis.png
+
+ALL ANALYSES COMPLETED. Everything saved in: 360_output
