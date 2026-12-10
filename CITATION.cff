@@ -1,0 +1,14 @@
+cff-version: 1.2.0
+message: "If you use this software, please cite it as below."
+title: "Code, results and figures for: Comparative Analysis of Hierarchical and Spectral Clustering of Node-Level Dynamics in a Network of Nonlinear Oscillator-Type Nodes"
+authors:
+  - family-names: Awan
+    given-names: Muhammad Zeerak
+  - family-names: Ehsan
+    given-names: Haiqa
+  - family-names: Jhangeer
+    given-names: Adil
+  - family-names: Riha
+    given-names: Lubomir
+license: MIT
+repository-code: "https://github.com/awa0003a/nld-node-clustering"
